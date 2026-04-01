@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQA GCSE Computer Science – Revision Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #141728;
+    --surface2: #1c2035;
+    --border: #2a2f4a;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #10b981;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --text-muted: #8892a4;
+    --text-dim: #4a5568;
+    --correct: #10b981;
+    --wrong: #ef4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d0f1a 0%, #1a0d3a 50%, #0d1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,229,255,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 80%, rgba(124,58,237,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .header-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 3px;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+  .stat-row {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .stat {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .stat-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+  }
+  nav::-webkit-scrollbar { height: 3px; }
+  nav::-webkit-scrollbar-thumb { background: var(--border); }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 1rem 1.1rem;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.4rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-title .icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 2rem;
+    padding-left: 3rem;
+  }
+
+  /* ── TOPIC CARD ── */
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .topic-card:hover { border-color: rgba(0,229,255,0.3); }
+  .topic-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-header-left { display: flex; align-items: center; gap: 0.8rem; }
+  .topic-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+  }
+  .topic-title { font-size: 1rem; font-weight: 700; color: #fff; }
+  .chevron {
+    color: var(--text-dim);
+    transition: transform 0.3s;
+    font-size: 0.8rem;
+  }
+  .topic-card.open .chevron { transform: rotate(180deg); }
+  .topic-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .topic-card.open .topic-body { display: block; }
+
+  /* ── CONTENT ELEMENTS ── */
+  .def-box {
+    background: rgba(0,229,255,0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .def-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .def-text { font-size: 0.92rem; line-height: 1.6; color: var(--text); }
+  .def-text strong { color: var(--accent); }
+
+  .key-term {
+    display: inline-block;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: #c4b5fd;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    padding: 0.15rem 0.5rem;
+    margin: 0.15rem;
+  }
+
+  .content-p { font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 1rem; }
+  .content-p strong { color: var(--text); }
+
+  .adv-dis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  @media(max-width:600px){ .adv-dis { grid-template-columns: 1fr; } }
+  .adv, .dis {
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .adv { background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.2); }
+  .dis { background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); }
+  .adv-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--correct); text-transform: uppercase; margin-bottom: 0.6rem; }
+  .dis-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--wrong); text-transform: uppercase; margin-bottom: 0.6rem; }
+  .adv li, .dis li { font-size: 0.85rem; color: var(--text-muted); margin-left: 1rem; margin-bottom: 0.35rem; line-height: 1.5; }
+  .adv li::marker { color: var(--correct); }
+  .dis li::marker { color: var(--wrong); }
+
+  .code-block {
+    background: #0a0c16;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: #93c5fd;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .code-comment { color: #4a5568; }
+  .code-keyword { color: #c084fc; }
+  .code-string { color: #86efac; }
+  .code-num { color: #fbbf24; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .info-tile {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .info-tile-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+  .info-tile-val { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+
+  .formula-box {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--accent3);
+    line-height: 1.8;
+  }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 1.2rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(42,47,74,0.5);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--text); }
+
+  /* ── EXAM QUESTIONS ── */
+  .exam-section {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+  .exam-label {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 1rem;
+  }
+  .exam-label::before {
+    content: '✦';
+    font-size: 0.7rem;
+  }
+
+  .exam-q {
+    background: rgba(245,158,11,0.04);
+    border: 1px solid rgba(245,158,11,0.15);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .exam-q-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+  }
+  .marks-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    background: rgba(245,158,11,0.12);
+    color: var(--accent3);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 3px;
+    padding: 0.15rem 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .answer-toggle-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .answer-toggle-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .model-answer {
+    display: none;
+    margin-top: 0.9rem;
+    background: rgba(16,185,129,0.05);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .model-answer.visible { display: block; }
+  .model-answer-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--correct);
+    margin-bottom: 0.5rem;
+  }
+  .model-answer p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.4rem; }
+  .model-answer p:last-child { margin-bottom: 0; }
+  .model-answer strong { color: var(--correct); }
+  .mark-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* ── PROGRESS / HOME ── */
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .topic-thumb {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .topic-thumb:hover {
+    border-color: rgba(0,229,255,0.3);
+    transform: translateY(-2px);
+    background: var(--surface2);
+  }
+  .thumb-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .thumb-body {}
+  .thumb-code { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+  .thumb-name { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; }
+  .thumb-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+
+  .paper-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    margin-right: 0.3rem;
+    margin-top: 0.5rem;
+  }
+  .p1 { background: rgba(124,58,237,0.12); color: #c4b5fd; border: 1px solid rgba(124,58,237,0.3); }
+  .p2 { background: rgba(0,229,255,0.08); color: var(--accent); border: 1px solid rgba(0,229,255,0.25); }
+
+  h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 0.6rem; }
+  h4 { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin: 1rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .tip-box {
+    background: rgba(124,58,237,0.06);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .tip-box strong { color: #c4b5fd; }
+
+  .remember-box {
+    background: rgba(239,68,68,0.05);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .remember-box strong { color: #fca5a5; }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-tag">AQA Specification 8525 · 2022 onwards</div>
+    <h1>GCSE <span>Computer Science</span><br>Revision Guide</h1>
+    <p class="subtitle">All 8 topics · Definitions · Examples · Advantages & Disadvantages · Exam-style Questions with Model Answers</p>
+    <div class="stat-row">
+      <div class="stat"><span class="stat-dot" style="background:#00e5ff"></span>Paper 1: Algorithms & Programming (50%)</div>
+      <div class="stat"><span class="stat-dot" style="background:#7c3aed"></span>Paper 2: Computing Concepts (50%)</div>
+      <div class="stat"><span class="stat-dot" style="background:#10b981"></span>8 Topic Areas · 180 Marks Total</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('home')">🏠 Overview</button>
+    <button class="nav-btn" onclick="showSection('s1')">3.1 Algorithms</button>
+    <button class="nav-btn" onclick="showSection('s2')">3.2 Programming</button>
+    <button class="nav-btn" onclick="showSection('s3')">3.3 Data Rep</button>
+    <button class="nav-btn" onclick="showSection('s4')">3.4 Computer Systems</button>
+    <button class="nav-btn" onclick="showSection('s5')">3.5 Networks</button>
+    <button class="nav-btn" onclick="showSection('s6')">3.6 Cyber Security</button>
+    <button class="nav-btn" onclick="showSection('s7')">3.7 Databases & SQL</button>
+    <button class="nav-btn" onclick="showSection('s8')">3.8 Ethical Issues</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="section active" id="home">
+  <div class="section-title"><span class="icon" style="background:rgba(0,229,255,0.1);color:var(--accent)">📋</span>Course Overview</div>
+  <p class="section-desc">Click any topic below to jump straight to revision content, or use the navigation bar above.</p>
+
+  <div class="home-grid">
+    <div class="topic-thumb" onclick="showSection('s1')">
+      <div class="thumb-icon" style="background:rgba(0,229,255,0.08);color:var(--accent)">🔄</div>
+      <div class="thumb-body">
+        <div class="thumb-code">3.1</div>
+        <div class="thumb-name">Fundamentals of Algorithms</div>
+        <div class="thumb-desc">Decomposition, abstraction, searching & sorting algorithms, efficiency</div>
+        <span class="paper-badge p1">Paper 1</span>
+      </div>
+    </div>
+    <div class="topic-thumb" onclick="showSection('s2')">
+      <div class="thumb-icon" style="background:rgba(124,58,237,0.1);color:#c4b5fd">💻</div>
+      <div class="thumb-body">
+        <div class="thumb-code">3.2</div>
+        <div class="thumb-name">Programming</div>
+        <div class="thumb-desc">Data types, programming concepts, iteration, subroutines, testing</div>
+        <span class="paper-badge p1">Paper 1</span>
+      </div>
+    </div>
+    <div class="topic-thumb" onclick="showSection('s3')">
+      <div class="thumb-icon" style="background:rgba(245,158,11,0.08);color:var(--accent3)">🔢</div>
+      <div class="thumb-body">
+        <div class="thumb-code">3.3</div>
+        <div class="thumb-name">Data Representation</div>
+        <div class="thumb-desc">Binary, hex, ASCII, Unicode, images, sound, compression</div>
+        <span class="paper-badge p2">Paper 2</span>
+      </div>
+    </div>
+    <div class="topic-thumb" onclick="showSection('s4')">
+      <div class="thumb-icon" style="background:rgba(16,185,129,0.08);color:var(--accent4)">⚙️</div>
+      <div class="thumb-body">
+        <div class="thumb-code">3.4</div>
+        <div class="thumb-name">Computer Systems</div>
+        <div class="thumb-desc">CPU, memory, logic gates, Boolean algebra, OS, languages</div>
+        <span class="paper-badge p2">Paper 2</span>
+      </div>
+    </div>
+    <div class="topic-thumb" onclick="showSection('s5')">
+      <div class="thumb-icon" style="background:rgba(0,229,255,0.08);color:var(--accent)">🌐</div>
+      <div class="thumb-body">
+        <div class="thumb-code">3.5</div>
+        <div class="thumb-name">Computer Networks</div>
+        <div class="thumb-desc">LAN, WAN, protocols, TCP/IP, topologies, security</div>
+        <span class="paper-badge p2">Paper 2</span>
+      </div>
+    </div>
+    <div class="topic-thumb" onclick="showSection('s6')">
+      <div class="thumb-icon" style="background:rgba(239,68,68,0.08);color:#fca5a5">🔒</div>
+      <div class="thumb-body">
+        <div class="thumb-code">3.6</div>
+        <div class="thumb-name">Cyber Security</div>
+        <div class="thumb-desc">Threats, social engineering, malware, protection methods</div>
+        <span class="paper-badge p2">Paper 2</span>
+      </div>
+    </div>
+    <div class="topic-thumb" onclick="showSection('s7')">
+      <div class="thumb-icon" style="background:rgba(245,158,11,0.08);color:var(--accent3)">🗄️</div>
+      <div class="thumb-body">
+        <div class="thumb-code">3.7</div>
+        <div class="thumb-name">Databases & SQL</div>
+        <div class="thumb-desc">Relational databases, primary/foreign keys, SELECT, INSERT, UPDATE</div>
+        <span class="paper-badge p2">Paper 2</span>
+      </div>
+    </div>
+    <div class="topic-thumb" onclick="showSection('s8')">
+      <div class="thumb-icon" style="background:rgba(124,58,237,0.1);color:#c4b5fd">⚖️</div>
+      <div class="thumb-body">
+        <div class="thumb-code">3.8</div>
+        <div class="thumb-name">Ethical, Legal & Environmental</div>
+        <div class="thumb-desc">Digital technology impacts, privacy, wearables, autonomous systems</div>
+        <span class="paper-badge p2">Paper 2</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+  <h3>📝 How This Guide Works</h3>
+  <div class="info-grid">
+    <div class="info-tile"><div class="info-tile-label">Definitions</div><div class="info-tile-val">Exact AQA-style wording</div></div>
+    <div class="info-tile"><div class="info-tile-label">Examples</div><div class="info-tile-val">Illustrated with worked solutions</div></div>
+    <div class="info-tile"><div class="info-tile-label">Adv & Dis</div><div class="info-tile-val">Bullet-point comparison tables</div></div>
+    <div class="info-tile"><div class="info-tile-label">Exam Qs</div><div class="info-tile-val">Click to reveal model answers</div></div>
+  </div>
+  <div class="tip-box"><strong>💡 Exam tip:</strong> AQA mark schemes use semicolons (;) to separate marking points. Each point earns one mark. Copy the style of the model answers here — be precise and avoid vague statements.</div>
+</div>
+
+<!-- ══════════ SECTION 1: ALGORITHMS ══════════ -->
+<div class="section" id="s1">
+  <div class="section-title"><span class="icon" style="background:rgba(0,229,255,0.1);color:var(--accent)">🔄</span>3.1 Fundamentals of Algorithms</div>
+  <p class="section-desc">Assessed in Paper 1. Covers algorithm design, efficiency, searching and sorting.</p>
+
+  <!-- 3.1.1 -->
+  <div class="topic-card" id="tc-1-1">
+    <div class="topic-header" onclick="toggleCard('tc-1-1')">
+      <div class="topic-header-left">
+        <span class="topic-num">3.1.1</span>
+        <span class="topic-title">Key Definitions – Algorithm, Decomposition, Abstraction</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box">
+        <div class="def-label">Algorithm</div>
+        <div class="def-text">A <strong>sequence of steps</strong> that can be followed to complete a task. Note: a computer program is an <em>implementation</em> of an algorithm — an algorithm is NOT a program.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">Decomposition</div>
+        <div class="def-text">Breaking a problem into a number of <strong>sub-problems</strong>, so that each sub-problem accomplishes an identifiable task, which might itself be further subdivided.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">Abstraction</div>
+        <div class="def-text">The process of <strong>removing unnecessary detail</strong> from a problem, focusing only on what is essential.</div>
+      </div>
+      <p class="content-p">Algorithms can be represented as <strong>pseudo-code</strong>, <strong>program code</strong>, or <strong>flowcharts</strong>. Exam questions will tell you which form to use. Algorithms have <strong>inputs</strong>, <strong>processing</strong>, and <strong>outputs</strong> — you must identify all three.</p>
+      <div class="tip-box"><strong>💡 Exam tip:</strong> If asked to "describe decomposition", say: "Breaking a problem down into smaller sub-problems, each of which can be solved independently."</div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Define the term <strong>abstraction</strong>.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>Removing/hiding <strong>unnecessary detail</strong> from a problem.</p>
+            <p class="mark-note">1 mark: must reference removal of detail. "Simplifying a problem" alone = not enough.</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Explain what is meant by <strong>decomposition</strong> and give one benefit of using it when solving a programming problem.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p><strong>Decomposition</strong> means breaking a problem down into smaller sub-problems;</p>
+            <p>Benefit: each sub-problem can be solved/programmed/tested independently, making the overall problem easier to manage;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.1.2 Efficiency -->
+  <div class="topic-card" id="tc-1-2">
+    <div class="topic-header" onclick="toggleCard('tc-1-2')">
+      <div class="topic-header-left">
+        <span class="topic-num">3.1.2</span>
+        <span class="topic-title">Efficiency of Algorithms</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <p class="content-p">More than one algorithm can solve the same problem. Some algorithms are more <strong>time-efficient</strong> than others — they complete the task in fewer steps. You won't need formal Big-O notation, just be able to compare two algorithms and say which is faster and why.</p>
+      <div class="tip-box"><strong>💡 Trace tables</strong> are used to trace through algorithm steps manually — follow each step in order, recording variable values row by row.</div>
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">A programmer has two algorithms that both sort a list of 1000 numbers. Algorithm A takes 500 000 comparisons and Algorithm B takes 1000 comparisons. State which algorithm is more efficient and explain why.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>Algorithm <strong>B</strong> is more efficient;</p>
+            <p>Because it requires fewer comparisons/steps to sort the same list, so it takes less time;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.1.3 Searching -->
+  <div class="topic-card" id="tc-1-3">
+    <div class="topic-header" onclick="toggleCard('tc-1-3')">
+      <div class="topic-header-left">
+        <span class="topic-num">3.1.3</span>
+        <span class="topic-title">Searching Algorithms – Linear & Binary Search</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <h3>Linear Search</h3>
+      <p class="content-p">Checks each element <strong>one by one</strong> from the start until the target is found or the list ends.</p>
+      <div class="code-block"><span class="code-comment"># Linear Search – check each item in turn</span>
+<span class="code-keyword">FOR</span> i ← 0 <span class="code-keyword">TO</span> length(list) - 1
+   <span class="code-keyword">IF</span> list[i] = target <span class="code-keyword">THEN</span>
+      <span class="code-keyword">RETURN</span> i   <span class="code-comment"># found at index i</span>
+   <span class="code-keyword">ENDIF</span>
+<span class="code-keyword">ENDFOR</span>
+<span class="code-keyword">RETURN</span> -1   <span class="code-comment"># not found</span></div>
+
+      <h3>Binary Search</h3>
+      <p class="content-p">The list <strong>must be sorted</strong>. Repeatedly halves the search space by comparing the target to the <strong>middle element</strong>.</p>
+      <div class="code-block"><span class="code-comment"># Binary Search – list must be sorted!</span>
+low ← 0 ; high ← length(list) - 1
+<span class="code-keyword">WHILE</span> low ≤ high
+   mid ← (low + high) <span class="code-keyword">DIV</span> 2
+   <span class="code-keyword">IF</span> list[mid] = target <span class="code-keyword">THEN</span>
+      <span class="code-keyword">RETURN</span> mid
+   <span class="code-keyword">ELSE IF</span> list[mid] &lt; target <span class="code-keyword">THEN</span>
+      low ← mid + 1
+   <span class="code-keyword">ELSE</span>
+      high ← mid - 1
+   <span class="code-keyword">ENDIF</span>
+<span class="code-keyword">ENDWHILE</span></div>
+
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Linear Search – Advantages</div>
+          <ul><li>Works on <strong>unsorted</strong> lists</li><li>Simple to understand and implement</li><li>Good for small lists</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Linear Search – Disadvantages</div>
+          <ul><li>Slow for large lists (checks every item)</li><li>Not efficient — worst case checks all n items</li></ul>
+        </div>
+      </div>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Binary Search – Advantages</div>
+          <ul><li>Much faster for large lists</li><li>Halves search space each time</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Binary Search – Disadvantages</div>
+          <ul><li>List <strong>must be sorted first</strong></li><li>More complex to implement</li></ul>
+        </div>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">A programmer wants to search for a name in a sorted list of 1 000 000 names. State which search algorithm would be more efficient and explain why.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p><strong>Binary search</strong>;</p>
+            <p>Because the list is sorted, binary search can halve the search space each time, requiring far fewer comparisons than linear search which checks every item;</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Give <strong>one</strong> reason why a linear search may be preferred over a binary search.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>The list does <strong>not need to be sorted</strong> first (linear search works on unsorted lists);</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.1.4 Sorting -->
+  <div class="topic-card" id="tc-1-4">
+    <div class="topic-header" onclick="toggleCard('tc-1-4')">
+      <div class="topic-header-left">
+        <span class="topic-num">3.1.4</span>
+        <span class="topic-title">Sorting Algorithms – Bubble Sort & Merge Sort</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <h3>Bubble Sort</h3>
+      <p class="content-p">Repeatedly compares <strong>adjacent pairs</strong> and swaps them if they are in the wrong order. Repeats until no swaps occur.</p>
+      <div class="code-block"><span class="code-comment"># Bubble Sort – example pass through [5, 3, 8, 1]</span>
+Compare 5,3 → swap → [3, 5, 8, 1]
+Compare 5,8 → no swap → [3, 5, 8, 1]
+Compare 8,1 → swap → [3, 5, 1, 8]  ← 8 "bubbles" to end
+Repeat until no swaps needed.</div>
+
+      <h3>Merge Sort</h3>
+      <p class="content-p"><strong>Divide and conquer</strong> approach. Splits the list in half repeatedly until single elements remain, then merges them back in sorted order.</p>
+      <div class="code-block"><span class="code-comment"># Merge Sort – divide phase</span>
+[38, 27, 43, 3]
+→ [38, 27]  [43, 3]
+→ [38] [27]  [43] [3]
+<span class="code-comment"># Merge phase – compare and merge in order</span>
+[27, 38]  [3, 43]
+→ [3, 27, 38, 43]  ✓ sorted!</div>
+
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Bubble Sort – Advantages</div>
+          <ul><li>Simple to understand and code</li><li>Can detect already-sorted list quickly</li><li>Requires little extra memory</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Bubble Sort – Disadvantages</div>
+          <ul><li>Very slow for large lists</li><li>Inefficient — many passes needed</li></ul>
+        </div>
+      </div>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Merge Sort – Advantages</div>
+          <ul><li>Much faster for large lists</li><li>Consistent performance regardless of initial order</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Merge Sort – Disadvantages</div>
+          <ul><li>Requires additional memory to store sub-lists</li><li>More complex to implement</li></ul>
+        </div>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Describe how a <strong>bubble sort</strong> algorithm works.</div>
+          <div class="marks-badge">[3 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>Compares <strong>adjacent pairs</strong> of elements in the list;</p>
+            <p>If they are in the wrong order, they are <strong>swapped</strong>;</p>
+            <p>This process is repeated until no swaps occur / the list is sorted;</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">State <strong>one</strong> advantage of merge sort over bubble sort for sorting a large list.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>Merge sort is more <strong>efficient / faster</strong> for large lists / requires fewer comparisons;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 2: PROGRAMMING ══════════ -->
+<div class="section" id="s2">
+  <div class="section-title"><span class="icon" style="background:rgba(124,58,237,0.1);color:#c4b5fd">💻</span>3.2 Programming</div>
+  <p class="section-desc">Assessed in Paper 1. Includes data types, programming constructs, subroutines, and testing.</p>
+
+  <div class="topic-card" id="tc-2-1">
+    <div class="topic-header" onclick="toggleCard('tc-2-1')">
+      <div class="topic-header-left"><span class="topic-num">3.2.1</span><span class="topic-title">Data Types</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Integer</strong></td><td>Whole numbers (no decimal point)</td><td>42, -7, 0</td></tr>
+            <tr><td><strong>Real (Float)</strong></td><td>Numbers with a decimal point</td><td>3.14, -0.5, 2.0</td></tr>
+            <tr><td><strong>Boolean</strong></td><td>True or False only</td><td>True, False</td></tr>
+            <tr><td><strong>Character</strong></td><td>A single letter, digit or symbol</td><td>'A', '5', '!'</td></tr>
+            <tr><td><strong>String</strong></td><td>A sequence of characters</td><td>"Hello", "CS8525"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip-box"><strong>💡 Exam tip:</strong> In exams, AQA uses the general names above (e.g. "real" not "float"). Always choose the most appropriate data type — don't use a string for a number you need to calculate with.</div>
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">A student stores a person's age. State the most suitable data type and justify your answer.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p><strong>Integer</strong>;</p>
+            <p>Because age is a whole number / does not need a decimal point;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-2-2">
+    <div class="topic-header" onclick="toggleCard('tc-2-2')">
+      <div class="topic-header-left"><span class="topic-num">3.2.2–3.2.5</span><span class="topic-title">Programming Concepts – Iteration, Selection & Operators</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <h3>Key Statement Types</h3>
+      <p class="content-p">All programs are built from: <span class="key-term">sequence</span> <span class="key-term">selection</span> <span class="key-term">iteration</span> <span class="key-term">subroutines</span></p>
+
+      <h4>Definite (Count-controlled) Iteration</h4>
+      <div class="code-block"><span class="code-keyword">FOR</span> i ← 1 <span class="code-keyword">TO</span> 5
+   OUTPUT i
+<span class="code-keyword">ENDFOR</span>   <span class="code-comment"># runs exactly 5 times</span></div>
+
+      <h4>Indefinite (Condition-controlled) Iteration</h4>
+      <div class="code-block"><span class="code-comment"># Condition at START (WHILE)</span>
+<span class="code-keyword">WHILE</span> answer ≠ <span class="code-string">"yes"</span>
+   answer ← USERINPUT
+<span class="code-keyword">ENDWHILE</span>
+
+<span class="code-comment"># Condition at END (REPEAT…UNTIL)</span>
+<span class="code-keyword">REPEAT</span>
+   answer ← USERINPUT
+<span class="code-keyword">UNTIL</span> answer = <span class="code-string">"yes"</span></div>
+
+      <h4>Selection (IF statements)</h4>
+      <div class="code-block"><span class="code-keyword">IF</span> score ≥ 70 <span class="code-keyword">THEN</span>
+   OUTPUT <span class="code-string">"Pass"</span>
+<span class="code-keyword">ELSE IF</span> score ≥ 50 <span class="code-keyword">THEN</span>
+   OUTPUT <span class="code-string">"Merit"</span>
+<span class="code-keyword">ELSE</span>
+   OUTPUT <span class="code-string">"Fail"</span>
+<span class="code-keyword">ENDIF</span></div>
+
+      <h4>Arithmetic Operators</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Operation</th><th>Symbol</th><th>Example</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Integer Division</td><td>DIV</td><td>11 DIV 2</td><td>5</td></tr>
+            <tr><td>Remainder (Modulo)</td><td>MOD</td><td>11 MOD 2</td><td>1</td></tr>
+            <tr><td>Real Division</td><td>/</td><td>11 / 2</td><td>5.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Boolean Operators</h4>
+      <div class="code-block"><span class="code-keyword">IF</span> age ≥ 18 <span class="code-keyword">AND</span> hasID = <span class="code-keyword">TRUE THEN</span>  <span class="code-comment"># both must be true</span>
+<span class="code-keyword">IF</span> isAdmin <span class="code-keyword">OR</span> isMod <span class="code-keyword">THEN</span>            <span class="code-comment"># at least one true</span>
+<span class="code-keyword">IF NOT</span> loggedIn <span class="code-keyword">THEN</span>                  <span class="code-comment"># opposite of value</span></div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">What is the value of <strong>17 MOD 5</strong>?</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p><strong>2</strong> (17 ÷ 5 = 3 remainder 2);</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Describe the difference between a WHILE loop and a REPEAT…UNTIL loop in terms of when the condition is checked.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A WHILE loop checks the condition at the <strong>start</strong> — so the body may never execute if the condition is false initially;</p>
+            <p>A REPEAT…UNTIL loop checks the condition at the <strong>end</strong> — so the body always executes <strong>at least once</strong>;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-2-3">
+    <div class="topic-header" onclick="toggleCard('tc-2-3')">
+      <div class="topic-header-left"><span class="topic-num">3.2.10</span><span class="topic-title">Subroutines – Procedures & Functions</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box">
+        <div class="def-label">Subroutine</div>
+        <div class="def-text">A named <strong>'out of line' block of code</strong> that can be called by writing its name in a program. Procedures do not return a value; functions return a value.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">Local Variable</div>
+        <div class="def-text">A variable declared <strong>inside</strong> a subroutine. It only exists while the subroutine is executing and is only accessible within that subroutine.</div>
+      </div>
+      <div class="code-block"><span class="code-keyword">FUNCTION</span> calculateArea(width, height)
+   area ← width * height   <span class="code-comment"># local variable</span>
+   <span class="code-keyword">RETURN</span> area
+<span class="code-keyword">ENDFUNCTION</span>
+
+result ← calculateArea(<span class="code-num">5</span>, <span class="code-num">3</span>)   <span class="code-comment"># result = 15</span></div>
+
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Advantages of Subroutines</div>
+          <ul><li>Code can be <strong>reused</strong> without rewriting</li><li>Easier to <strong>test</strong> each part separately</li><li>Makes programs easier to <strong>read and maintain</strong></li><li>Teams can work on different subroutines simultaneously</li><li>Reduces the chance of errors</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Without Subroutines</div>
+          <ul><li>Code is repeated (harder to maintain)</li><li>Longer programs that are harder to debug</li><li>Changes must be made in every repeated section</li></ul>
+        </div>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Explain <strong>two</strong> advantages of using subroutines in a large programming project.</div>
+          <div class="marks-badge">[4 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>The code can be <strong>reused</strong> — the subroutine can be called multiple times from different parts of the program without rewriting the code;</p>
+            <p>Each subroutine can be <strong>tested independently</strong> — making it easier to find and fix errors in a specific section;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-2-4">
+    <div class="topic-header" onclick="toggleCard('tc-2-4')">
+      <div class="topic-header-left"><span class="topic-num">3.2.11</span><span class="topic-title">Robust Programming – Validation, Testing & Errors</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <h3>Types of Test Data</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Definition</th><th>Example (range 1–10)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Normal (Typical)</strong></td><td>Valid data within expected range</td><td>5, 7, 3</td></tr>
+            <tr><td><strong>Boundary (Extreme)</strong></td><td>Values at the very edge of the valid range</td><td>1, 10 (and just outside: 0, 11)</td></tr>
+            <tr><td><strong>Erroneous</strong></td><td>Invalid data that the program should reject</td><td>"hello", -5, 999</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Types of Error</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Error Type</th><th>Description</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Syntax Error</strong></td><td>Code that breaks the rules of the language — caught by the translator</td><td><code>PRINT("hello"</code> — missing closing bracket</td></tr>
+            <tr><td><strong>Logic Error</strong></td><td>Code that runs but produces wrong results — NOT caught by translator</td><td>Using <code>+</code> instead of <code>*</code> in a calculation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">A program asks users to enter a number between 1 and 100. Give <strong>one</strong> example of boundary test data and explain why it is important to test with boundary data.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>Boundary data example: <strong>1</strong> or <strong>100</strong> (or 0 or 101);</p>
+            <p>Important because errors are most likely to occur at the edges of the valid range — testing boundary values ensures the validation is coded correctly;</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Describe the difference between a <strong>syntax error</strong> and a <strong>logic error</strong>.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A <strong>syntax error</strong> occurs when the code breaks the rules of the programming language and is detected by the translator / prevents the program from running;</p>
+            <p>A <strong>logic error</strong> occurs when the program runs but produces incorrect results / the code is syntactically correct but does not do what was intended;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 3: DATA REPRESENTATION ══════════ -->
+<div class="section" id="s3">
+  <div class="section-title"><span class="icon" style="background:rgba(245,158,11,0.08);color:var(--accent3)">🔢</span>3.3 Fundamentals of Data Representation</div>
+  <p class="section-desc">Assessed in Paper 2. Includes number bases, units, binary arithmetic, images, sound and compression.</p>
+
+  <div class="topic-card" id="tc-3-1">
+    <div class="topic-header" onclick="toggleCard('tc-3-1')">
+      <div class="topic-header-left"><span class="topic-num">3.3.1–3.3.2</span><span class="topic-title">Number Bases & Conversion</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="info-grid">
+        <div class="info-tile"><div class="info-tile-label">Binary (Base 2)</div><div class="info-tile-val">Digits: 0, 1 only</div></div>
+        <div class="info-tile"><div class="info-tile-label">Decimal (Base 10)</div><div class="info-tile-val">Digits: 0–9</div></div>
+        <div class="info-tile"><div class="info-tile-label">Hexadecimal (Base 16)</div><div class="info-tile-val">Digits: 0–9, A–F</div></div>
+      </div>
+
+      <h3>Binary → Decimal</h3>
+      <div class="code-block">Place values: 128  64  32  16  8  4  2  1
+Binary:         1   0   1   0  1  0  1  1
+Values:        128 + 0 + 32 + 0 + 8 + 0 + 2 + 1 = <span class="code-num">171</span></div>
+
+      <h3>Decimal → Hexadecimal</h3>
+      <div class="code-block">171 ÷ 16 = 10 remainder 11
+10 = A,  11 = B  →  171 decimal = <span class="code-num">AB</span> hex</div>
+
+      <h3>Binary ↔ Hexadecimal (4-bit groups)</h3>
+      <div class="code-block">Binary: 1010 1011
+Split into nibbles: 1010 | 1011
+1010 = 10 = A
+1011 = 11 = B
+Result: <span class="code-num">AB</span> hex</div>
+
+      <div class="def-box">
+        <div class="def-label">Why Hexadecimal?</div>
+        <div class="def-text">Hexadecimal is <strong>shorter and easier to read</strong> than binary for humans, while still directly mapping to binary (1 hex digit = 4 bits). Used in colour codes (#FF0000), memory addresses, and error codes.</div>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Convert the decimal number <strong>171</strong> into binary. Show your working.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p><strong>10101011</strong></p>
+            <p class="mark-note">Working: 128+32+8+2+1 = 171 ✓. Leading zeros ignored.</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Convert the hexadecimal number <strong>2D</strong> into binary. Show your working.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>2 → 0010 ; D (=13) → 1101</p>
+            <p>Answer: <strong>00101101</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-3-2">
+    <div class="topic-header" onclick="toggleCard('tc-3-2')">
+      <div class="topic-header-left"><span class="topic-num">3.3.3–3.3.4</span><span class="topic-title">Units of Information & Binary Arithmetic</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Unit</th><th>Symbol</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Bit</td><td>b</td><td>0 or 1 — fundamental unit</td></tr>
+            <tr><td>Byte</td><td>B</td><td>8 bits</td></tr>
+            <tr><td>Kilobyte</td><td>kB</td><td>1,000 bytes</td></tr>
+            <tr><td>Megabyte</td><td>MB</td><td>1,000 kilobytes</td></tr>
+            <tr><td>Gigabyte</td><td>GB</td><td>1,000 megabytes</td></tr>
+            <tr><td>Terabyte</td><td>TB</td><td>1,000 gigabytes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Binary Shifts</h3>
+      <p class="content-p">A <strong>left shift</strong> by n places multiplies by 2ⁿ. A <strong>right shift</strong> by n places divides by 2ⁿ.</p>
+      <div class="code-block">Original:   0 0 0 0 1 1 0 0  (= 12)
+Left shift 2: 0 0 1 1 0 0 0 0  (= 48)  → 12 × 4
+Right shift 1: 0 0 0 0 0 1 1 0 (= 6)   → 12 ÷ 2</div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Describe the binary shift used to <strong>divide</strong> a binary number by 4.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A <strong>right shift</strong> by <strong>2</strong> places (because 2² = 4);</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-3-3">
+    <div class="topic-header" onclick="toggleCard('tc-3-3')">
+      <div class="topic-header-left"><span class="topic-num">3.3.6–3.3.7</span><span class="topic-title">Representing Images & Sound</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box">
+        <div class="def-label">Pixel</div>
+        <div class="def-text">A single <strong>point</strong> in an image — the smallest addressable element. Short for "picture element".</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">Colour Depth</div>
+        <div class="def-text">The <strong>number of bits</strong> used to represent each pixel. More bits = more colours available.</div>
+      </div>
+
+      <div class="formula-box">
+        IMAGE FILE SIZE (bits) = Width × Height × Colour Depth
+        IMAGE FILE SIZE (bytes) = (W × H × D) ÷ 8
+
+        SOUND FILE SIZE (bits) = Sampling Rate × Sample Resolution × Duration (seconds)
+        
+        Example: 20000 Hz × 4 bits × 50 seconds = 4,000,000 bits = 0.5 MB
+      </div>
+
+      <div class="def-box">
+        <div class="def-label">Sampling Rate</div>
+        <div class="def-text">The number of <strong>samples taken per second</strong>, measured in Hertz (Hz). 1 Hz = 1 sample per second. Higher rate = better quality.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">Sample Resolution</div>
+        <div class="def-text">The <strong>number of bits per sample</strong>. Higher resolution = more accurate sound.</div>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">A 10 pixel × 10 pixel image contains <strong>five different colours</strong>. Calculate the minimum file size in <strong>bits</strong>. Show your working.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>5 colours needs at least 3 bits (2³=8 ≥ 5, 2²=4 < 5) → colour depth = <strong>3 bits</strong> ;</p>
+            <p>10 × 10 × 3 = <strong>300 bits</strong> ;</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">A recording uses a sampling rate of 20 000 Hz, sample resolution of 4 bits, lasting 50 seconds. What is the minimum file size in <strong>megabytes (MB)</strong>? Show your working.</div>
+          <div class="marks-badge">[3 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>20 000 × 4 × 50 = 4 000 000 bits ;</p>
+            <p>÷ 8 = 500 000 bytes ;</p>
+            <p>÷ 1 000 000 = <strong>0.5 MB</strong> ;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-3-4">
+    <div class="topic-header" onclick="toggleCard('tc-3-4')">
+      <div class="topic-header-left"><span class="topic-num">3.3.8</span><span class="topic-title">Data Compression – Huffman Coding & RLE</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box">
+        <div class="def-label">Data Compression</div>
+        <div class="def-text">Reducing the <strong>size of a file</strong> so it takes less storage space or less time to transmit.</div>
+      </div>
+
+      <h3>Run Length Encoding (RLE)</h3>
+      <p class="content-p">Replaces repeated sequences with a <strong>frequency/data pair</strong>.</p>
+      <div class="code-block">Original:  0 0 0 0 0 1 1 1 0 0 0 0 0 0 1 1
+RLE pairs: 5,0  3,1  6,0  2,1
+(5 zeros, 3 ones, 6 zeros, 2 ones)</div>
+
+      <h3>Huffman Coding</h3>
+      <p class="content-p">Assigns <strong>shorter bit patterns</strong> to more frequent characters and longer ones to rare characters. Uses a tree structure (Huffman tree) to determine the codes.</p>
+      <div class="tip-box"><strong>💡 Exam tip:</strong> To calculate bits saved: (original bits in ASCII) − (compressed bits using Huffman codes). 7-bit ASCII = 7 bits per character.</div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Explain what <strong>run length encoding (RLE)</strong> is and how it compresses data.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>RLE stores data as <strong>frequency/data pairs</strong> — recording how many times each value repeats in sequence;</p>
+            <p>This reduces file size when there are long runs of the same value, as the repeated values are stored once with a count instead of individually;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 4: COMPUTER SYSTEMS ══════════ -->
+<div class="section" id="s4">
+  <div class="section-title"><span class="icon" style="background:rgba(16,185,129,0.08);color:var(--accent4)">⚙️</span>3.4 Computer Systems</div>
+  <p class="section-desc">Assessed in Paper 2. Covers CPU architecture, Boolean logic, memory, storage, and programming languages.</p>
+
+  <div class="topic-card" id="tc-4-1">
+    <div class="topic-header" onclick="toggleCard('tc-4-1')">
+      <div class="topic-header-left"><span class="topic-num">3.4.5</span><span class="topic-title">CPU Architecture & Fetch-Execute Cycle</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Component</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ALU</strong> (Arithmetic Logic Unit)</td><td>Performs arithmetic and logical operations</td></tr>
+            <tr><td><strong>Control Unit</strong></td><td>Coordinates CPU actions; decodes instructions; sends control signals</td></tr>
+            <tr><td><strong>Clock</strong></td><td>Regulates the timing and speed of operations; sends regular electronic pulses</td></tr>
+            <tr><td><strong>Register</strong></td><td>Holds data/instructions being currently processed (very fast, small storage)</td></tr>
+            <tr><td><strong>Bus</strong></td><td>A collection of wires that transmit data/signals between components</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Fetch-Execute Cycle</h3>
+      <div class="info-grid">
+        <div class="info-tile"><div class="info-tile-label">1. Fetch</div><div class="info-tile-val">Next instruction fetched from main memory to CPU</div></div>
+        <div class="info-tile"><div class="info-tile-label">2. Decode</div><div class="info-tile-val">Instruction decoded — the CPU works out what it means</div></div>
+        <div class="info-tile"><div class="info-tile-label">3. Execute</div><div class="info-tile-val">Instruction carried out; may read/write to main memory</div></div>
+      </div>
+
+      <h3>Performance Factors</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Factor</th><th>Effect on Performance</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Clock Speed</strong></td><td>Higher speed (GHz) = more instructions per second</td></tr>
+            <tr><td><strong>Number of Cores</strong></td><td>More cores = can process multiple instructions simultaneously</td></tr>
+            <tr><td><strong>Cache Size</strong></td><td>Larger cache = more frequently used data stored near CPU = fewer slow RAM accesses</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Describe the role of the <strong>control unit</strong> in a CPU.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>The control unit <strong>coordinates the actions of the CPU</strong> / decodes instructions / sends control signals to other components;</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Explain the <strong>execute</strong> stage of the Fetch-Execute cycle.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>The instruction is carried out / executed;</p>
+            <p>This may involve <strong>reading data from</strong> or <strong>writing data to</strong> main memory;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-4-2">
+    <div class="topic-header" onclick="toggleCard('tc-4-2')">
+      <div class="topic-header-left"><span class="topic-num">3.4.5</span><span class="topic-title">Memory & Storage</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Memory Type</th><th>Volatile?</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>RAM</strong></td><td>✓ Volatile</td><td>Main working memory — stores currently running programs and data. Lost when power off.</td></tr>
+            <tr><td><strong>ROM</strong></td><td>✗ Non-volatile</td><td>Stores start-up instructions (BIOS/boot). Cannot be modified. Retained when power off.</td></tr>
+            <tr><td><strong>Cache</strong></td><td>✓ Volatile</td><td>Very fast memory inside/near CPU. Stores frequently used data to speed up access.</td></tr>
+            <tr><td><strong>Register</strong></td><td>✓ Volatile</td><td>Fastest storage, inside the CPU. Holds current instruction/data being processed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Solid State (SSD)</div>
+          <ul><li>Faster access times</li><li>No moving parts — more durable</li><li>Silent, lighter, low power</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Solid State (SSD)</div>
+          <ul><li>More expensive per GB</li><li>Limited write cycles</li></ul>
+        </div>
+      </div>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Magnetic (HDD)</div>
+          <ul><li>Very cheap per GB</li><li>Large capacities available</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Magnetic (HDD)</div>
+          <ul><li>Slower than SSD</li><li>Moving parts — can fail/damaged</li><li>Heavier, louder</li></ul>
+        </div>
+      </div>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Cloud Storage</div>
+          <ul><li>Accessible from anywhere</li><li>Automatically backed up</li><li>Scalable storage</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Cloud Storage</div>
+          <ul><li>Requires internet connection</li><li>Privacy/security concerns</li><li>Ongoing subscription cost</li></ul>
+        </div>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Define the term <strong>non-volatile memory</strong>.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>Memory that <strong>retains its data when power is lost</strong> / does not lose its contents when the computer is switched off;</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Explain why secondary storage is required in a computer system.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>To store <strong>data and programs</strong> permanently / on a long-term basis;</p>
+            <p>Because main memory (RAM) is <strong>volatile</strong> — its contents are lost when the computer is switched off;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-4-3">
+    <div class="topic-header" onclick="toggleCard('tc-4-3')">
+      <div class="topic-header-left"><span class="topic-num">3.4.2</span><span class="topic-title">Boolean Logic & Logic Gates</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Gate</th><th>Symbol</th><th>Boolean</th><th>A=0,B=0</th><th>A=0,B=1</th><th>A=1,B=0</th><th>A=1,B=1</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AND</strong></td><td>.</td><td>A.B</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+            <tr><td><strong>OR</strong></td><td>+</td><td>A+B</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td><strong>NOT</strong></td><td>overbar</td><td>Ā</td><td colspan="2">NOT 0 = 1</td><td colspan="2">NOT 1 = 0</td></tr>
+            <tr><td><strong>XOR</strong></td><td>⊕</td><td>A⊕B</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="remember-box"><strong>🔴 Remember XOR:</strong> Output is 1 only when inputs are <em>different</em>. "Exclusive OR" — one or the other but NOT both.</div>
+      <div class="tip-box"><strong>💡 Boolean expression notation:</strong> (A AND B) OR (NOT C) = A.B + C̄</div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Complete the truth table for the <strong>XOR</strong> gate.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A=0, B=0 → <strong>0</strong> | A=0, B=1 → <strong>1</strong> | A=1, B=0 → <strong>1</strong> | A=1, B=1 → <strong>0</strong></p>
+            <p class="mark-note">XOR = 1 only when inputs differ. All four rows must be correct for 1 mark.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-4-4">
+    <div class="topic-header" onclick="toggleCard('tc-4-4')">
+      <div class="topic-header-left"><span class="topic-num">3.4.4</span><span class="topic-title">Programming Languages & Translators</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Language Level</th><th>Examples</th><th>Key Features</th></tr></thead>
+          <tbody>
+            <tr><td><strong>High-level</strong></td><td>Python, Java, C#</td><td>Human-readable, portable, easier to write and debug, needs translation</td></tr>
+            <tr><td><strong>Assembly</strong></td><td>ARM assembly</td><td>1:1 correspondence with machine code, hardware-specific, faster execution</td></tr>
+            <tr><td><strong>Machine code</strong></td><td>Binary (0s and 1s)</td><td>Directly executed by CPU, processor-specific, very difficult for humans</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Translator</th><th>How it works</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Compiler</strong></td><td>Translates the entire program before execution</td><td>Standalone machine code — runs without original source</td></tr>
+            <tr><td><strong>Interpreter</strong></td><td>Translates and executes one line at a time</td><td>No separate machine code file generated</td></tr>
+            <tr><td><strong>Assembler</strong></td><td>Translates assembly language (1 line = 1 machine code instruction)</td><td>Machine code</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">State <strong>one</strong> advantage of writing programs in a high-level language rather than assembly language.</div>
+          <div class="marks-badge">[1 mark]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>High-level programs are <strong>portable</strong> — they can run on different processor types without rewriting the code;</p>
+            <p class="mark-note">Also accept: easier to write/read/debug; closer to human language.</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Explain the difference between how a <strong>compiler</strong> and an <strong>interpreter</strong> translate code.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A <strong>compiler</strong> translates the entire program into machine code <strong>before</strong> execution — the resulting code can run without the original source;</p>
+            <p>An <strong>interpreter</strong> translates and executes the program <strong>one line at a time</strong> — it does not produce a separate machine code file;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 5: NETWORKS ══════════ -->
+<div class="section" id="s5">
+  <div class="section-title"><span class="icon" style="background:rgba(0,229,255,0.08);color:var(--accent)">🌐</span>3.5 Fundamentals of Computer Networks</div>
+  <p class="section-desc">Assessed in Paper 2. Covers network types, protocols, TCP/IP model, topologies, and security.</p>
+
+  <div class="topic-card" id="tc-5-1">
+    <div class="topic-header" onclick="toggleCard('tc-5-1')">
+      <div class="topic-header-left"><span class="topic-num">3.5.1</span><span class="topic-title">Network Types – PAN, LAN, WAN</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Coverage</th><th>Ownership</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>PAN</strong> (Personal Area Network)</td><td>Very small — personal devices</td><td>Individual</td><td>Bluetooth headphones and phone</td></tr>
+            <tr><td><strong>LAN</strong> (Local Area Network)</td><td>Single building or site</td><td>Usually one organisation</td><td>School network, office network</td></tr>
+            <tr><td><strong>WAN</strong> (Wide Area Network)</td><td>Large geographic area</td><td>Collective/distributed</td><td>The Internet</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Topologies</h3>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Star Topology</div>
+          <ul><li>If one cable fails, only that device is affected</li><li>Easy to add devices</li><li>Better performance — no data collisions</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Star Topology</div>
+          <ul><li>If central switch/hub fails — whole network fails</li><li>More cable needed = more expensive</li></ul>
+        </div>
+      </div>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Bus Topology</div>
+          <ul><li>Less cable required — cheaper</li><li>Simple to set up</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Bus Topology</div>
+          <ul><li>If main cable fails — whole network fails</li><li>Performance degrades with more devices (collisions)</li></ul>
+        </div>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Describe <strong>two</strong> differences between a PAN and a WAN.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A PAN covers a very small area (personal devices) whereas a WAN covers a large geographic area;</p>
+            <p>A PAN is owned/controlled by an individual whereas a WAN is under collective/distributed ownership;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-5-2">
+    <div class="topic-header" onclick="toggleCard('tc-5-2')">
+      <div class="topic-header-left"><span class="topic-num">3.5.2</span><span class="topic-title">Network Protocols & TCP/IP Model</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box">
+        <div class="def-label">Network Protocol</div>
+        <div class="def-text">A set of <strong>rules</strong> that govern how data is transmitted and received across a network, ensuring devices can communicate consistently.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Protocol</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>HTTP</strong></td><td>Transfer web pages (Hypertext Transfer Protocol)</td></tr>
+            <tr><td><strong>HTTPS</strong></td><td>Encrypted/secure web transfer</td></tr>
+            <tr><td><strong>FTP</strong></td><td>File Transfer Protocol — transferring files</td></tr>
+            <tr><td><strong>SMTP</strong></td><td>Sending emails (Simple Mail Transfer Protocol)</td></tr>
+            <tr><td><strong>IMAP</strong></td><td>Receiving/accessing emails from a server</td></tr>
+            <tr><td><strong>TCP</strong></td><td>Reliable data transmission — ensures data arrives correctly</td></tr>
+            <tr><td><strong>UDP</strong></td><td>Fast but unreliable — used for streaming/gaming</td></tr>
+            <tr><td><strong>IP</strong></td><td>Addressing and routing packets across networks</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>TCP/IP 4-Layer Model</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer</th><th>Function</th><th>Protocols</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Application</strong></td><td>Where network applications operate (browsers, email clients)</td><td>HTTP, HTTPS, FTP, SMTP, IMAP</td></tr>
+            <tr><td><strong>Transport</strong></td><td>Sets up communication; agrees packet sizes</td><td>TCP, UDP</td></tr>
+            <tr><td><strong>Internet</strong></td><td>Addresses and routes packets across the network</td><td>IP</td></tr>
+            <tr><td><strong>Link</strong></td><td>Hardware level — NIC, device drivers</td><td>Ethernet, Wi-Fi</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Define the term <strong>network protocol</strong>.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A set of <strong>rules</strong> that govern how data is transmitted / received / communicated across a network;</p>
+            <p>Ensures that different devices / systems can communicate with each other;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-5-3">
+    <div class="topic-header" onclick="toggleCard('tc-5-3')">
+      <div class="topic-header-left"><span class="topic-num">3.5.3</span><span class="topic-title">Network Security</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Security Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Authentication</strong></td><td>Verifying identity of users — usernames, passwords, biometrics</td></tr>
+            <tr><td><strong>Encryption</strong></td><td>Scrambling data so only authorised parties can read it (used in HTTPS)</td></tr>
+            <tr><td><strong>Firewall</strong></td><td>Monitors incoming/outgoing traffic; blocks unauthorised access based on rules</td></tr>
+            <tr><td><strong>MAC Address Filtering</strong></td><td>Only allows devices with approved MAC (physical hardware) addresses to connect</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Explain what a <strong>firewall</strong> does to protect a network.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A firewall <strong>monitors incoming and outgoing network traffic</strong>;</p>
+            <p>It <strong>blocks or allows</strong> specific traffic based on a defined set of security rules, preventing unauthorised access;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 6: CYBER SECURITY ══════════ -->
+<div class="section" id="s6">
+  <div class="section-title"><span class="icon" style="background:rgba(239,68,68,0.08);color:#fca5a5">🔒</span>3.6 Cyber Security</div>
+  <p class="section-desc">Assessed in Paper 2. Includes definitions, threats, social engineering, malware, and protection methods.</p>
+
+  <div class="topic-card" id="tc-6-1">
+    <div class="topic-header" onclick="toggleCard('tc-6-1')">
+      <div class="topic-header-left"><span class="topic-num">3.6.1</span><span class="topic-title">Cyber Security Definition & Threats Overview</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def-box">
+        <div class="def-label">Cyber Security</div>
+        <div class="def-text">The processes, practices and technologies designed to <strong>protect networks, computers, programs and data</strong> from attack, damage or unauthorised access.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Threat</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Social Engineering</strong></td><td>Manipulating people into giving up confidential information</td></tr>
+            <tr><td><strong>Malware</strong></td><td>Malicious software designed to harm or gain unauthorised access</td></tr>
+            <tr><td><strong>Pharming</strong></td><td>Redirecting a website's traffic to a fake/malicious website</td></tr>
+            <tr><td><strong>Weak/default passwords</strong></td><td>Easy-to-guess credentials that allow unauthorised access</td></tr>
+            <tr><td><strong>Misconfigured access rights</strong></td><td>Users given more permissions than needed — security risk</td></tr>
+            <tr><td><strong>Removable media</strong></td><td>USB drives etc. can introduce malware to a system</td></tr>
+            <tr><td><strong>Unpatched software</strong></td><td>Known vulnerabilities not fixed — exploitable by attackers</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Define the term <strong>cyber security</strong>.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>The processes/practices/technologies designed to <strong>protect networks, computers, programs and data</strong>;</p>
+            <p>From <strong>attack, damage or unauthorised access</strong>;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-6-2">
+    <div class="topic-header" onclick="toggleCard('tc-6-2')">
+      <div class="topic-header-left"><span class="topic-num">3.6.2</span><span class="topic-title">Social Engineering & Malware</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <h3>Social Engineering</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Blagging (Pretexting)</strong></td><td>Creating an invented scenario to trick a victim into giving information they otherwise wouldn't</td></tr>
+            <tr><td><strong>Phishing</strong></td><td>Fraudulently obtaining private info via fake emails or SMS messages</td></tr>
+            <tr><td><strong>Shouldering (Shoulder surfing)</strong></td><td>Observing someone's private info over their shoulder (e.g. PIN at a cashpoint)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Malware Types</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Malware</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Virus</strong></td><td>Attaches to files; spreads by replicating itself; damages/deletes data</td></tr>
+            <tr><td><strong>Trojan</strong></td><td>Disguised as legitimate software; allows attacker backdoor access</td></tr>
+            <tr><td><strong>Spyware</strong></td><td>Secretly monitors and records user activity/keystrokes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Describe what <strong>phishing</strong> is and explain how a user can protect themselves against it.</div>
+          <div class="marks-badge">[3 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>Phishing is a technique of <strong>fraudulently obtaining private information</strong>, typically using fake emails or messages that appear to be from a trusted source;</p>
+            <p>Protection: <strong>Do not click links</strong> in suspicious emails / check sender address carefully;</p>
+            <p>Use <strong>spam filters</strong> / verify websites are legitimate before entering credentials;</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">A company is worried about <strong>unpatched software</strong>. Explain how this threat could be exploited and how they could protect against it.</div>
+          <div class="marks-badge">[4 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>Unpatched software contains known <strong>security vulnerabilities</strong> that attackers can exploit to gain unauthorised access to the system;</p>
+            <p>An attacker could use these vulnerabilities to install malware or access sensitive data;</p>
+            <p>Protection: enable <strong>automatic software updates</strong>;</p>
+            <p>Regularly check for and install <strong>security patches</strong> from software vendors;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 7: DATABASES & SQL ══════════ -->
+<div class="section" id="s7">
+  <div class="section-title"><span class="icon" style="background:rgba(245,158,11,0.08);color:var(--accent3)">🗄️</span>3.7 Relational Databases & SQL</div>
+  <p class="section-desc">Assessed in Paper 2. Covers database concepts and SQL commands: SELECT, INSERT, UPDATE, DELETE.</p>
+
+  <div class="topic-card" id="tc-7-1">
+    <div class="topic-header" onclick="toggleCard('tc-7-1')">
+      <div class="topic-header-left"><span class="topic-num">3.7.1</span><span class="topic-title">Relational Database Concepts</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Table</strong></td><td>Stores data about one entity (e.g. Students, Books)</td></tr>
+            <tr><td><strong>Record</strong></td><td>One row in a table — data about one item</td></tr>
+            <tr><td><strong>Field</strong></td><td>One column in a table — a single piece of data (e.g. FirstName)</td></tr>
+            <tr><td><strong>Primary Key</strong></td><td>A unique field that identifies each record in a table (e.g. StudentID)</td></tr>
+            <tr><td><strong>Foreign Key</strong></td><td>A field in one table that links to the primary key of another table</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Advantages of Relational Databases</div>
+          <ul><li>Reduces <strong>data redundancy</strong> (same data not stored multiple times)</li><li>Reduces <strong>data inconsistency</strong> — update once, consistent everywhere</li><li>Tables are linked — complex queries across data possible</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Without Relational Databases</div>
+          <ul><li>Data repeated across many records (redundancy)</li><li>Inconsistent data if updated in one place but not another</li></ul>
+        </div>
+      </div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">State the difference between a <strong>primary key</strong> and a <strong>foreign key</strong>.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p>A <strong>primary key</strong> uniquely identifies each record within its own table;</p>
+            <p>A <strong>foreign key</strong> is a field in one table that links to (references) the primary key of another table;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-7-2">
+    <div class="topic-header" onclick="toggleCard('tc-7-2')">
+      <div class="topic-header-left"><span class="topic-num">3.7.2</span><span class="topic-title">SQL Commands</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <h3>SELECT – Retrieve Data</h3>
+      <div class="code-block"><span class="code-comment">-- Basic SELECT</span>
+<span class="code-keyword">SELECT</span> FirstName, LastName
+<span class="code-keyword">FROM</span> Student
+<span class="code-keyword">WHERE</span> YearGroup = <span class="code-num">11</span>
+<span class="code-keyword">ORDER BY</span> LastName <span class="code-keyword">ASC</span>;
+
+<span class="code-comment">-- Join two tables</span>
+<span class="code-keyword">SELECT</span> Student.FirstName, Student.LastName, Loan.CopyID, Loan.DepositPaid
+<span class="code-keyword">FROM</span> Student, Loan
+<span class="code-keyword">WHERE</span> Student.StudentID = Loan.StudentID
+  <span class="code-keyword">AND</span> Student.YearGroup = <span class="code-num">11</span>
+<span class="code-keyword">ORDER BY</span> Student.LastName <span class="code-keyword">ASC</span>;</div>
+
+      <h3>INSERT – Add Data</h3>
+      <div class="code-block"><span class="code-keyword">INSERT INTO</span> Student (StudentID, FirstName, LastName, YearGroup)
+<span class="code-keyword">VALUES</span> (<span class="code-string">'NEW001'</span>, <span class="code-string">'John'</span>, <span class="code-string">'Smith'</span>, <span class="code-num">9</span>);</div>
+
+      <h3>UPDATE – Edit Data</h3>
+      <div class="code-block"><span class="code-keyword">UPDATE</span> Student
+<span class="code-keyword">SET</span> YearGroup = <span class="code-num">10</span>
+<span class="code-keyword">WHERE</span> StudentID = <span class="code-string">'TUC004'</span>;</div>
+
+      <h3>DELETE – Remove Data</h3>
+      <div class="code-block"><span class="code-keyword">DELETE FROM</span> Loan
+<span class="code-keyword">WHERE</span> CopyID = <span class="code-string">'PB002'</span>;</div>
+
+      <div class="remember-box"><strong>🔴 Always include a WHERE clause</strong> with UPDATE and DELETE — without it, you will modify or delete ALL records in the table!</div>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Using the tables <strong>Student</strong> (StudentID, FirstName, LastName, YearGroup) and <strong>Loan</strong> (LoanID, StudentID, CopyID, DepositPaid), write an SQL query that lists the first name, last name, copy ID and deposit paid for all Year 11 students. Results must be in ascending order of last name.</div>
+          <div class="marks-badge">[6 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p><code>SELECT Student.FirstName, Student.LastName, Loan.CopyID, Loan.DepositPaid</code></p>
+            <p><code>FROM Student, Loan</code></p>
+            <p><code>WHERE Student.StudentID = Loan.StudentID</code></p>
+            <p><code>AND Student.YearGroup = 11</code></p>
+            <p><code>ORDER BY Student.LastName ASC;</code></p>
+            <p class="mark-note">1 mark each: correct fields; correct tables; join condition; year group filter; ORDER BY; ASC</p>
+          </div>
+        </div>
+        <div class="exam-q">
+          <div class="exam-q-text">Barry Tucker has returned the book with CopyID 'PB002'. Complete the SQL to delete the loan record.</div>
+          <div class="marks-badge">[2 marks]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer</div>
+            <p><code>DELETE FROM Loan</code> ;</p>
+            <p><code>WHERE CopyID = 'PB002'</code> ;</p>
+            <p class="mark-note">Also accept: WHERE StudentID = 'TUC004' AND CopyID = 'PB002'</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 8: ETHICAL ══════════ -->
+<div class="section" id="s8">
+  <div class="section-title"><span class="icon" style="background:rgba(124,58,237,0.1);color:#c4b5fd">⚖️</span>3.8 Ethical, Legal & Environmental Impacts</div>
+  <p class="section-desc">Assessed in Paper 2. Extended writing questions worth up to 9 marks — must discuss multiple perspectives.</p>
+
+  <div class="topic-card" id="tc-8-1">
+    <div class="topic-header" onclick="toggleCard('tc-8-1')">
+      <div class="topic-header-left"><span class="topic-num">3.8.1</span><span class="topic-title">Key Topics & How to Approach 9-Mark Questions</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="tip-box"><strong>💡 9-mark questions:</strong> AQA uses a "level of response" mark scheme. You must discuss <em>multiple</em> perspectives — benefits AND risks/issues. Use specific examples. Write in clear paragraphs.</div>
+
+      <h3>Topics That May Appear</h3>
+      <p class="content-p">Wearable technologies · Autonomous vehicles · Mobile technologies · Cloud storage · Hacking · Computer-based implants · Wireless networking · Cyber security</p>
+
+      <h3>Wearable Technology Example</h3>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Benefits</div>
+          <ul><li>Monitors health data (heart rate, steps) — encourages healthier lifestyles</li><li>Early detection of health problems</li><li>Useful data for medical research</li><li>Emergency alerts (e.g. fall detection)</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Privacy & Legal Issues</div>
+          <ul><li>Personal health data collected without full understanding</li><li>Data could be sold to third parties (insurers, employers)</li><li>Risk of data breaches — sensitive health data exposed</li><li>Data Protection laws (e.g. GDPR) must be followed</li><li>Companies may retain data longer than users expect</li></ul>
+        </div>
+      </div>
+
+      <h3>Privacy vs Security Tension</h3>
+      <p class="content-p"><strong>Citizens' view:</strong> People value privacy and may not want governments/companies accessing personal data.</p>
+      <p class="content-p"><strong>Government/security view:</strong> Access to private data may be necessary to prevent terrorism and keep citizens safe.</p>
+
+      <div class="exam-section">
+        <div class="exam-label">Exam Practice Questions</div>
+        <div class="exam-q">
+          <div class="exam-q-text">Wearable devices such as smartwatches have become more popular. <strong>Discuss</strong> the: benefits of collecting personal health data using wearable devices; data privacy issues; legal issues related to the collection of this data. [9 marks]</div>
+          <div class="marks-badge">[9 marks – extended writing]</div><br>
+          <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show Model Answer (Key Points)</button>
+          <div class="model-answer">
+            <div class="model-answer-label">✓ Model Answer – Key Points (aim for Level 3: 7–9 marks)</div>
+            <p><strong>Benefits:</strong> Continuous monitoring of health metrics (heart rate, blood oxygen) can help detect conditions early; data can be shared with doctors for better diagnosis; encourages users to be more active;</p>
+            <p><strong>Privacy issues:</strong> Large amounts of sensitive personal health data are collected; data could be sold to insurers/employers without users' knowledge; risk of data breaches exposing intimate health details;</p>
+            <p><strong>Legal issues:</strong> Companies must comply with data protection legislation (e.g. GDPR); must obtain informed consent; must only collect data that is necessary; individuals have the right to see and delete their data;</p>
+            <p class="mark-note">Level 3 (7–9): Discusses all three areas with specific examples and detailed reasoning. Level 2 (4–6): Some discussion of two or more areas. Level 1 (1–3): Limited, vague points.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="tc-8-2">
+    <div class="topic-header" onclick="toggleCard('tc-8-2')">
+      <div class="topic-header-left"><span class="topic-num">3.8.2</span><span class="topic-title">Autonomous Vehicles & Computer Implants</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="topic-body">
+      <h3>Autonomous Vehicles</h3>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Benefits</div>
+          <ul><li>Reduced human error — fewer accidents</li><li>Increased mobility for elderly/disabled</li><li>More efficient traffic flow</li><li>Passengers can be productive during journeys</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Ethical/Legal Issues</div>
+          <ul><li>Who is liable in an accident — manufacturer or passenger?</li><li>Ethical dilemmas (e.g. crash scenarios)</li><li>Hacking risk — safety-critical systems attacked</li><li>Job losses for drivers</li><li>Collecting location data raises privacy concerns</li></ul>
+        </div>
+      </div>
+
+      <h3>Computer-based Implants</h3>
+      <div class="adv-dis">
+        <div class="adv">
+          <div class="adv-label">✓ Benefits</div>
+          <ul><li>Medical benefits — pacemakers, insulin pumps</li><li>Potential for enhanced human capabilities</li><li>Continuous monitoring of health in real-time</li></ul>
+        </div>
+        <div class="dis">
+          <div class="dis-label">✗ Ethical/Privacy Issues</div>
+          <ul><li>Permanent modification of the human body</li><li>Could be hacked — serious safety risk</li><li>Surveillance concerns — location always trackable</li><li>Consent and autonomy issues</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  AQA GCSE Computer Science (8525) · Revision Guide · Based on specification content and June 2022–2024 past papers
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const btns = document.querySelectorAll('.nav-btn');
+    const map = {home:0,s1:1,s2:2,s3:3,s4:4,s5:5,s6:6,s7:7,s8:8};
+    btns[map[id]].classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  function toggleAnswer(btn) {
+    const ans = btn.nextElementSibling;
+    ans.classList.toggle('visible');
+    btn.textContent = ans.classList.contains('visible') ? 'Hide Answer' : 'Show Model Answer';
+  }
+</script>
+</body>
+</html>
